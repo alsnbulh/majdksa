@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partnership Proposal — Majd</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose-gold: #C9956C;
+    --plum: #5C3D5E;
+    --blush: #F4EAE6;
+    --deep: #1A0F1E;
+    --muted: #9B8FA0;
+    --white: #FDFAF9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #eee8e4;
+    color: var(--deep);
+  }
+
+  .page {
+    width: 794px; /* A4 width */
+    min-height: 1123px;
+    background: var(--white);
+    margin: 2rem auto;
+    padding: 0;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--plum);
+    padding: 4rem 3.5rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,149,108,0.2) 0%, transparent 65%);
+  }
+  .cover::after {
+    content: '';
+    position: absolute; bottom: -80px; left: 50px;
+    width: 250px; height: 250px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,149,108,0.1) 0%, transparent 65%);
+  }
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1; }
+  .cover-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 600; color: var(--white);
+  }
+  .cover-logo span { color: var(--rose-gold); }
+  .cover-date { font-size: 0.75rem; color: rgba(253,250,249,0.45); letter-spacing: 0.08em; }
+  .cover-body { position: relative; z-index: 1; margin-top: 2.5rem; }
+  .cover-label {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--rose-gold); margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .cover-label::before { content: ''; display: block; width: 20px; height: 1px; background: var(--rose-gold); }
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem; font-weight: 300; color: var(--white);
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  .cover-title em { font-style: italic; color: var(--rose-gold); }
+  .cover-subtitle { font-size: 0.9rem; color: rgba(253,250,249,0.65); font-weight: 300; max-width: 480px; line-height: 1.7; }
+  .cover-partner {
+    position: relative; z-index: 1;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(201,149,108,0.3);
+    border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .cover-partner-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rose-gold); margin-bottom: 0.3rem; }
+  .cover-partner-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: var(--white); }
+  .cover-partner-niche { font-size: 0.78rem; color: rgba(253,250,249,0.5); margin-top: 0.2rem; }
+  .cover-divider { width: 1px; height: 50px; background: rgba(201,149,108,0.3); }
+
+  /* BODY */
+  .body { padding: 3rem 3.5rem; }
+
+  .section { margin-bottom: 2.8rem; }
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--rose-gold); margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-label::before { content: ''; display: block; width: 16px; height: 1px; background: var(--rose-gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; color: var(--plum);
+    margin-bottom: 0.8rem;
+  }
+  .body-text {
+    font-size: 0.88rem; line-height: 1.85; color: #555;
+    font-weight: 300;
+  }
+  .body-text p { margin-bottom: 0.8rem; }
+  .body-text strong { font-weight: 500; color: var(--deep); }
+
+  .divider { height: 1px; background: rgba(201,149,108,0.15); margin: 2.5rem 0; }
+
+  /* VALUE TABLE */
+  .value-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: rgba(201,149,108,0.15);
+    border-radius: 4px; overflow: hidden;
+    margin-top: 1.5rem;
+  }
+  .value-cell {
+    background: var(--white); padding: 1.5rem;
+  }
+  .value-cell-head {
+    background: var(--blush); padding: 1rem 1.5rem;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--plum); font-weight: 500;
+  }
+  .value-item { display: flex; gap: 0.7rem; align-items: flex-start; margin-bottom: 0.7rem; font-size: 0.84rem; color: #555; font-weight: 300; line-height: 1.5; }
+  .value-item:last-child { margin-bottom: 0; }
+  .value-item::before { content: '✦'; color: var(--rose-gold); font-size: 0.55rem; margin-top: 0.35rem; flex-shrink: 0; }
+
+  /* REVENUE TABLE */
+  table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: 0.84rem; }
+  thead tr { background: var(--plum); color: var(--white); }
+  thead th { padding: 0.9rem 1.2rem; text-align: right; font-weight: 400; letter-spacing: 0.04em; font-size: 0.8rem; }
+  thead th:first-child { text-align: left; }
+  tbody tr:nth-child(even) { background: var(--blush); }
+  tbody tr:nth-child(odd) { background: var(--white); }
+  tbody td { padding: 0.85rem 1.2rem; color: #444; font-weight: 300; }
+  tbody td:first-child { font-weight: 500; color: var(--deep); }
+  tbody td:not(:first-child) { text-align: right; }
+  tfoot tr { background: var(--plum); color: var(--white); }
+  tfoot td { padding: 0.85rem 1.2rem; font-weight: 500; }
+  tfoot td:not(:first-child) { text-align: right; }
+
+  /* TIMELINE */
+  .timeline { margin-top: 1.5rem; }
+  .timeline-item { display: flex; gap: 1.2rem; margin-bottom: 1.2rem; }
+  .timeline-left { display: flex; flex-direction: column; align-items: center; }
+  .timeline-circle { width: 32px; height: 32px; border-radius: 50%; background: var(--plum); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--white); font-weight: 500; flex-shrink: 0; }
+  .timeline-line { flex: 1; width: 1px; background: rgba(201,149,108,0.25); min-height: 20px; }
+  .timeline-right { padding-top: 0.3rem; padding-bottom: 1rem; }
+  .timeline-phase { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rose-gold); margin-bottom: 0.3rem; }
+  .timeline-title { font-size: 0.95rem; font-weight: 500; color: var(--plum); margin-bottom: 0.3rem; }
+  .timeline-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  /* TERMS */
+  .terms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .term-card { background: var(--blush); border-radius: 4px; padding: 1.2rem; border: 1px solid rgba(201,149,108,0.2); }
+  .term-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rose-gold); margin-bottom: 0.4rem; }
+  .term-value { font-size: 0.9rem; font-weight: 500; color: var(--plum); margin-bottom: 0.3rem; }
+  .term-note { font-size: 0.78rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--deep);
+    padding: 2rem 3.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-brand { }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--white); }
+  .footer-logo span { color: var(--rose-gold); }
+  .footer-tagline { font-size: 0.7rem; color: rgba(253,250,249,0.4); margin-top: 0.2rem; }
+  .footer-contact { text-align: right; }
+  .footer-name { font-size: 0.85rem; font-weight: 500; color: var(--white); }
+  .footer-details { font-size: 0.72rem; color: rgba(253,250,249,0.45); margin-top: 0.3rem; line-height: 1.6; }
+
+  @media print {
+    body { background: white; }
+    .page { margin: 0; box-shadow: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-top">
+      <div class="cover-logo">Majd<span>.</span></div>
+      <div class="cover-date">Prepared: <span id="doc-date"></span></div>
+    </div>
+    <div class="cover-body">
+      <div class="cover-label">Strategic Partnership Proposal</div>
+      <div class="cover-title">Let's build what<br>your audience is <em>waiting to buy.</em></div>
+      <div class="cover-subtitle">A performance-based partnership to design, launch, and scale your first (or next) monetized offer — with zero upfront cost and full strategic support.</div>
+      <div class="cover-partner">
+        <div>
+          <div class="cover-partner-label">Prepared for</div>
+          <div class="cover-partner-name">[PARTNER NAME]</div>
+          <div class="cover-partner-niche">[Niche / Platform / Audience size]</div>
+        </div>
+        <div class="cover-divider"></div>
+        <div style="display:flex;align-items:center;gap:1rem;">
+          '" alt="Hadeel Al-Snbul"
+               style="width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid rgba(201,149,108,0.5);flex-shrink:0;" />
+          <div>
+            <div class="cover-partner-label">From</div>
+            <div class="cover-partner-name">Hadeel Al-Snbul</div>
+            <div class="cover-partner-niche">Founder, Majd · Growth Partner</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- WHY YOU -->
+    <div class="section">
+      <div class="section-label">Why This Partnership</div>
+      <div class="section-title">You have what most creators are still building.</div>
+      <div class="body-text">
+        <p>You have built a real audience of people who trust you — people who follow your work, engage with your content, and return for more. That trust is the hardest part of any business to create. You have already done it.</p>
+        <p>What is often missing is the <strong>structure to convert that trust into income</strong> — a clear offer, a launch strategy, and a system that works repeatedly. That is exactly what Majd builds.</p>
+        <p>I have spent five years designing and launching training programs inside a clinical institution, building the architecture behind 20+ programs that trained over 1,600 professionals. I know how to take expertise and turn it into something people will pay for — and keep paying for.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- WHAT WE BUILD -->
+    <div class="section">
+      <div class="section-label">The Partnership Scope</div>
+      <div class="section-title">What we will build together.</div>
+      <div class="value-grid">
+        <div class="value-cell-head">What Majd Brings</div>
+        <div class="value-cell-head">What You Bring</div>
+        <div class="value-cell">
+          <div class="value-item">Offer design and course architecture</div>
+          <div class="value-item">Launch strategy and execution plan</div>
+          <div class="value-item">Lead magnet and content creation</div>
+          <div class="value-item">Sales page and email sequence copy</div>
+          <div class="value-item">Arabic and English content strategy</div>
+          <div class="value-item">Partner outreach and activation</div>
+          <div class="value-item">Post-launch optimization and reporting</div>
+        </div>
+        <div class="value-cell">
+          <div class="value-item">Your knowledge and expertise</div>
+          <div class="value-item">Your existing audience and platform</div>
+          <div class="value-item">Your personal brand and voice</div>
+          <div class="value-item">Content delivery (video, live sessions)</div>
+          <div class="value-item">Audience engagement and community</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- REVENUE MODEL -->
+    <div class="section">
+      <div class="section-label">Revenue Structure</div>
+      <div class="section-title">How the economics work.</div>
+      <div class="body-text">
+        <p>This is a <strong>performance-based partnership</strong>. Majd takes no upfront fee. Revenue is shared after launch based on actual results — meaning we only earn when you earn.</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Revenue Stream</th>
+            <th>Your Share</th>
+            <th>Majd Share</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Course / Program Sales</td>
+            <td>75%</td>
+            <td>25%</td>
+            <td>Primary offer</td>
+          </tr>
+          <tr>
+            <td>Workshop / Bootcamp</td>
+            <td>78%</td>
+            <td>22%</td>
+            <td>Live format</td>
+          </tr>
+          <tr>
+            <td>Membership / Community</td>
+            <td>80%</td>
+            <td>20%</td>
+            <td>Recurring</td>
+          </tr>
+          <tr>
+            <td>1:1 Coaching (sourced by us)</td>
+            <td>70%</td>
+            <td>30%</td>
+            <td>Leads generated by Majd</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>No upfront cost</td>
+            <td colspan="3">Revenue share starts only after first sale</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- TIMELINE -->
+    <div class="section">
+      <div class="section-label">Launch Timeline</div>
+      <div class="section-title">From agreement to first sale.</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-left"><div class="timeline-circle">1</div><div class="timeline-line"></div></div>
+          <div class="timeline-right">
+            <div class="timeline-phase">Week 1–2</div>
+            <div class="timeline-title">Discovery & Offer Architecture</div>
+            <div class="timeline-desc">Deep-dive session to map your audience, content assets, and goals. We design your offer stack and messaging framework.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-left"><div class="timeline-circle">2</div><div class="timeline-line"></div></div>
+          <div class="timeline-right">
+            <div class="timeline-phase">Week 3–4</div>
+            <div class="timeline-title">Content & Lead Generation Build</div>
+            <div class="timeline-desc">Lead magnet creation, content calendar, waitlist strategy, and pre-launch social content — all ready to publish.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-left"><div class="timeline-circle">3</div><div class="timeline-line"></div></div>
+          <div class="timeline-right">
+            <div class="timeline-phase">Week 5–6</div>
+            <div class="timeline-title">Launch Execution</div>
+            <div class="timeline-desc">Full launch: email sequences, sales page, partner activations, and daily content support throughout the launch window.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-left"><div class="timeline-circle">4</div><div class="timeline-line"></div></div>
+          <div class="timeline-right">
+            <div class="timeline-phase">Week 7+</div>
+            <div class="timeline-title">Optimize & Scale</div>
+            <div class="timeline-desc">Post-launch analysis, funnel optimization, and roadmap for the next revenue milestone. The system compounds over time.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- TERMS -->
+    <div class="section">
+      <div class="section-label">Partnership Terms</div>
+      <div class="section-title">Simple. Transparent. Aligned.</div>
+      <div class="terms-grid">
+        <div class="term-card">
+          <div class="term-label">Commitment</div>
+          <div class="term-value">3-month minimum</div>
+          <div class="term-note">Initial engagement covers one full launch cycle. Renewable monthly after the initial period.</div>
+        </div>
+        <div class="term-card">
+          <div class="term-label">Upfront Cost</div>
+          <div class="term-value">Zero</div>
+          <div class="term-note">No retainer, no setup fee. Majd earns only when you earn revenue from the partnership.</div>
+        </div>
+        <div class="term-card">
+          <div class="term-label">IP Ownership</div>
+          <div class="term-value">Yours, fully</div>
+          <div class="term-note">All course content, branding, and audience relationships remain 100% owned by you.</div>
+        </div>
+        <div class="term-card">
+          <div class="term-label">Exclusivity</div>
+          <div class="term-value">Non-exclusive</div>
+          <div class="term-note">You retain full freedom to work with other partners or agencies. We do not require exclusivity.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- NEXT STEP -->
+    <div class="section">
+      <div class="section-label">Next Step</div>
+      <div class="section-title">One conversation to explore the fit.</div>
+      <div class="body-text">
+        <p>I am not looking for a transactional arrangement. I am looking for creators and experts whose work I genuinely believe in — people whose knowledge deserves a proper stage and a real revenue system.</p>
+        <p>If any part of this proposal resonates, the next step is a <strong>30-minute discovery call</strong> — no pitch, no pressure. We explore whether this is the right fit for both of us. If it is, we move fast. If it is not, I will tell you honestly.</p>
+        <p><strong>Book your call:</strong> <a href="https://calendly.com/hadeel-alsnbul/30min" target="_blank" class="__cf_email__" data-cfemail="bad2dbdedfdfd6fad6dbcfd4d9d2dfc8db94d9d5">[email&#160;protected]</a></p>
+      </div>
+    </div>
+
+  </div><!-- end body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">
+      <div class="footer-logo">Majd<span>.</span></div>
+      <div class="footer-tagline">Turning expert knowledge into revenue systems</div>
+    </div>
+    <div class="footer-contact" style="display:flex;align-items:center;gap:1rem;">
+      '" alt="Hadeel Al-Snbul"
+           style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center top;border:1px solid rgba(201,149,108,0.4);flex-shrink:0;" />
+      <div>
+        <div class="footer-name">Hadeel Al-Snbul</div>
+        <div class="footer-details">
+          <a href="https://calendly.com/hadeel-alsnbul/30min" target="_blank" class="__cf_email__" data-cfemail="9df5fcf9f8f8f1b3fcf1eef3ffe8f1ddf5f2e9f0fc
